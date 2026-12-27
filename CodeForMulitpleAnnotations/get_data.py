@@ -9,7 +9,7 @@ import csvTools
 import os
 import pandas as pd
 import pydicom
-import imageio
+from png_export import save_hu_preview, save_mask
 import cv2
 import numpy as np
 import glob
@@ -207,10 +207,10 @@ for onenodule in tqdm.tqdm(noduleinfo):
                         cut_blue = cutTheImage(y_loc, x_loc, blue)
                         cut_dif = cutTheImage(y_loc, x_loc, dif)
 
-                        imageio.imsave(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '.png', cut_img)
-                        imageio.imsave(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_red.png', cut_red)
-                        imageio.imsave(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_blue.png', cut_blue)
-                        imageio.imsave(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_dif.png', cut_dif)
+                        save_hu_preview(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '.png', cut_img)
+                        save_mask(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_red.png', cut_red)
+                        save_mask(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_blue.png', cut_blue)
+                        save_mask(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_dif.png', cut_dif)
                         np.save(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id), cut_img)
 
                 '''
@@ -220,7 +220,7 @@ for onenodule in tqdm.tqdm(noduleinfo):
                     if i == 1:
                         mask_image = masks[i]                   
                         cut_mask = cutTheImage(y_loc, x_loc, mask_image)
-                        imageio.imsave(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_'  + str(i)+ '_second_mask.png', cut_mask)
+                        save_mask(imagedir + str(scanid) + '_' + str(noduleid) + '_' + str(scan_list_id) + '_'  + str(i)+ '_second_mask.png', cut_mask)
                 
             else:
                 print(scanid)
